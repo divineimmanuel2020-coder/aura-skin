@@ -23,7 +23,7 @@ document.querySelector(".cart-items").addEventListener("click",e=>{const q=e.tar
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");filter=b.dataset.filter;renderProducts()}));
 document.querySelector(".bag-btn").addEventListener("click",openDrawer);document.querySelector(".close-drawer").addEventListener("click",closeDrawer);overlay.addEventListener("click",()=>{closeDrawer();document.querySelector("#product-modal").hidden=true;document.body.classList.remove("lock")});
 document.querySelector("#product-modal").addEventListener("click",e=>{if(e.target.closest(".modal-close")){e.currentTarget.hidden=true;overlay.hidden=true;document.body.classList.remove("lock")}});
-document.querySelector("#product-modal").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){add(+b.dataset.add);e.currentTarget.hidden=true;overlay.hidden=true;document.body.classList.remove("lock)}});
+document.querySelector("#product-modal").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){add(+b.dataset.add);e.currentTarget.hidden=true;overlay.hidden=true;document.body.classList.remove("lock")}});
 document.querySelector(".checkout-btn").addEventListener("click",()=>showToast("This is a concept checkout — no payment is collected."));
 document.querySelector(".search-toggle").addEventListener("click",()=>{const p=document.querySelector(".search-panel");p.hidden=!p.hidden;if(!p.hidden)document.querySelector("#search-input").focus()});
 document.querySelector(".close-search").addEventListener("click",()=>document.querySelector(".search-panel").hidden=true);
