@@ -56,3 +56,9 @@ h1{font-size:clamp(56px,9vw,132px);font-variation-settings:"opsz" 144;line-heigh
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* legacy classes used by admin.html */
 .eyebrow{font-size:12px;font-weight:600;color:var(--hib);margin:0}.demo-note span{font-weight:700;color:var(--butter);margin-right:8px}
+
+.vis img,.mini img,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mini{position:relative;overflow:hidden}.ph{position:relative;overflow:hidden}
+.vis .tag,.vis .heart,.vis .quick{z-index:2}.band{border-radius:var(--r);overflow:hidden;aspect-ratio:21/8;margin-bottom:20px;background:var(--sage)}.band img{width:100%;height:100%;object-fit:cover}
+.photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:var(--butter)}.photo img{width:100%;height:100%;object-fit:cover}
+.card:hover .vis img{transform:scale(1.04)}.vis img{transition:transform .5s}
+@media(max-width:900px){.band{aspect-ratio:16/10}}
