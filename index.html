@@ -1,69 +1,126 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ed">
-  <meta name="description" content="AURA SKIN — considered skincare for skin that feels like itself. Explore the daily edit, rituals and essentials.">
-  <title>AURA SKIN — Your skin, in its own light</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="app.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2ecf0">
+<meta name="description" content="AURA SKIN: skincare built around warm-climate skin. Cleansers, serums and sunscreens for every skin day.">
+<title>Aura Skin | Skincare for skin that lives in the sun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
 </head>
 <body>
-  <div class="demo-note"><span>CONCEPT STORE</span> An independent design concept by Website Designer & Developer <span class="note-dot">✳</span> No real orders or payments are processed.</div>
-  <div class="announcement">A little more care, every day. Complimentary delivery on orders over ₦75,000.</div>
-  <header class="site-header">
-    <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-    <a class="wordmark" href="#" aria-label="Aura Skin home">aura<span>.</span></a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#shop">Shop all</a><a href="#ritual">The ritual</a><a href="#story">Our philosophy</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-btn search-toggle" aria-label="Search">⌕</button>
-      <button class="icon-btn account-toggle" aria-label="Account">♙</button>
-      <button class="bag-btn" aria-label="Open shopping bag">Bag <span class="bag-count">0</span></button>
-    </div>
-  </header>
-  <div class="search-panel" hidden><input type="search" id="search-input" placeholder="Search your next skin essential…" aria-label="Search products"><button class="close-search" aria-label="Close search">×</button></div>
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> SKINCARE, WITHOUT THE NOISE</p>
-        <h1>Your skin,<br>in its own <em>light.</em></h1>
-        <p class="hero-text">Thoughtful formulas. Gentle rituals. A little less complication, and a lot more care.</p>
-        <a class="button button-dark" href="#shop">Discover the edit <span>↗</span></a>
-        <div class="hero-foot"><span>01 / 03</span><span>GOOD SKIN DAYS START HERE</span></div>
-      </div>
-      <div class="hero-image-wrap">
-        <img class="hero-image" src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1400&q=88" alt="Minimal skincare bottles and a soft natural skincare arrangement">
-        <div class="hero-stamp"><span>LESS, BUT</span><strong>better.</strong><span>ALWAYS.</span></div>
-        <div class="image-caption">THE EVERYDAY SKIN EDIT <span>— 001</span></div>
-      </div>
-    </section>
-    <section class="ticker" aria-label="Our approach"><div>SKIN FIRST <i>✳</i> SIMPLE RITUALS <i>✳</i> THOUGHTFUL FORMULAS <i>✳</i> SKIN FIRST <i>✳</i> SIMPLE RITUALS <i>✳</i> THOUGHTFUL FORMULAS <i>✳</i></div></section>
-    <section class="intro section-pad" id="story">
-      <p class="eyebrow">A DIFFERENT KIND OF SKINCARE</p>
-      <div class="intro-grid"><h2>Good skin isn't<br>a <em>finish line.</em></h2><div><p>It's a relationship. One built on consistency, curiosity and choosing what feels right for you. We make the everyday essentials that make showing up for your skin feel beautifully simple.</p><a class="text-link" href="#ritual">A little about our approach <span>↗</span></a></div></div>
-    </section>
-    <section class="shop-section section-pad" id="shop">
-      <div class="section-heading"><div><p class="eyebrow">THE AURA EDIT / 01</p><h2>Meet your new <em>essentials.</em></h2></div><a class="text-link desktop-link" href="#shop">Shop the full collection ↗</a></div>
-      <div class="filters" role="group" aria-label="Filter products"><button class="filter active" data-filter="all">All essentials</button><button class="filter" data-filter="cleanse">Cleanse</button><button class="filter" data-filter="treat">Treat</button><button class="filter" data-filter="moisturise">Moisturise</button></div>
-      <div class="product-grid" id="product-grid" aria-live="polite"></div>
-    </section>
-    <section class="ritual-section" id="ritual">
-      <div class="ritual-image"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=1200&q=85" alt="Skincare ritual with cream and botanical ingredients"></div>
-      <div class="ritual-copy"><p class="eyebrow">A RITUAL, NOT A ROUTINE TO RUSH</p><h2>Make room<br>for <em>yourself.</em></h2><p>Three considered steps. A few quiet minutes. The kind of care that fits into real life, not the other way around.</p><ol class="ritual-steps"><li><span>01</span><div><strong>Cleanse gently</strong><small>Start fresh, never stripped.</small></div></li><li><span>02</span><div><strong>Treat with intention</strong><small>Give your skin what it needs.</small></div></li><li><span>03</span><div><strong>Seal in the good</strong><small>Finish with lasting comfort.</small></div></li></ol><a class="button button-outline" href="#shop">Build your ritual <span>↗</span></a></div>
-    </section>
-    <section class="quote-section"><span class="quote-mark">“</span><blockquote>Care that feels like<br>coming <em>back to you.</em></blockquote><p>THE AURA PHILOSOPHY</p></section>
-    <section class="newsletter section-pad"><div><p class="eyebrow">NOTES FROM AURA</p><h2>A softer kind<br>of <em>inbox.</em></h2></div><form id="newsletter-form"><label for="newsletter-email">Skin notes, new rituals and first looks. No noise.</label><div class="email-field"><input id="newsletter-email" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">↗</button></div><small>By subscribing, you agree to receive occasional notes from AURA. Demo form only.</small><p class="form-message" aria-live="polite"></p></form></section>
-  </main>
-  <footer class="footer"><a class="wordmark" href="#">aura<span>.</span></a><p>Thoughtful skincare for everyday skin.</p><div><a href="#shop">Shop</a><a href="#ritual">The ritual</a><a href="#story">Our philosophy</a><a href="admin.html">Studio preview</a></div><small>© 2026 AURA SKIN. A self-initiated website concept.</small></footer>
-  <div class="overlay" hidden></div>
-  <aside class="drawer" aria-label="Shopping bag" aria-hidden="true"><div class="drawer-head"><h2>Your bag <span class="bag-count">0</span></h2><button class="close-drawer" aria-label="Close bag">×</button></div><div class="cart-items"></div><div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong class="subtotal-value">₦0</strong></div><p>Delivery calculated at checkout.</p><button class="button button-dark checkout-btn">Continue to checkout <span>↗</span></button><small>Demo checkout — no payment will be collected.</small></div></aside>
-  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-label="Product details" hidden></div>
-  <div class="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+<div class="announce">Free delivery in Lagos over ₦75,000. Samples with every order. <small>Demo store: nothing is real.</small></div>
+<header class="bar">
+<button class="ico menu" aria-label="Menu" aria-expanded="false">Menu</button>
+<a class="logo" href="#top">aura<i>skin</i></a>
+<nav class="nav" aria-label="Main"><a href="#shop">Shop</a><a href="#match">Find my match</a><a href="#ritual">Ritual</a><a href="#ingredients">Ingredients</a><a href="#journal">Journal</a><a href="#faq">Help</a></nav>
+<div class="acts"><button class="ico" id="s-open">Search</button><button class="ico wish-link">Saved <b class="wc">0</b></button><button class="pill" id="bag-open">Bag <b class="bc">0</b></button></div>
+</header>
+<div class="search" hidden><input id="q" type="search" placeholder="Search cleanser, SPF, serum…" aria-label="Search products"><button id="s-close" class="ico">Close</button></div>
+
+<main id="top">
+<section class="hero">
+<div class="hero-t">
+<p class="kicker">New: First Light SPF 30 is back in stock</p>
+<h1>Skin, <span>unhurried.</span></h1>
+<p class="lede">Eight small-batch essentials for warm, bright, busy-day skin. Formulated for humidity, sun and every shade of brown.</p>
+<div class="cta"><a class="btn dark" href="#shop">Shop the edit</a><a class="btn ghost" href="#match">Find my match</a></div>
+<ul class="proof"><li><b>4.8</b> from 2,300+ reviews</li><li><b>0</b> fragrance, 0 drying alcohol</li><li><b>30 days</b> to love it or return it</li></ul>
+</div>
+<div class="hero-v"><div class="arch"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85" alt="Aura moisturiser jar on a soft background"></div>
+<div class="sun" aria-hidden="true"></div>
+<div class="sticker"><b>SPF 30</b><span>Sheer on deep skin tones. No white cast.</span></div></div>
+</section>
+
+<section class="marquee" aria-hidden="true"><div><span>Humidity-tested</span><span>Dermatologist reviewed</span><span>Fragrance-free</span><span>Refillable jars</span><span>Made for melanin</span><span>Humidity-tested</span><span>Dermatologist reviewed</span><span>Fragrance-free</span><span>Refillable jars</span><span>Made for melanin</span></div></section>
+
+<section class="sec" id="match">
+<div class="match">
+<div><h2>Not sure where to start?<br>Tell us how your skin feels.</h2><p class="muted">Pick a concern and we'll point you to the products our customers reach for.</p></div>
+<div class="quiz"><div class="chips" role="group" aria-label="Skin concern">
+<button data-c="oily">Shiny by noon</button><button data-c="dry">Tight and dry</button><button data-c="dark">Dark marks</button><button data-c="sun">Daily sun</button><button data-c="calm">Easily irritated</button></div>
+<div class="result" aria-live="polite"><p class="muted">Choose a concern above to see your picks.</p></div></div>
+</div>
+</section>
+
+<section class="sec" id="shop">
+<div class="head"><h2>The essentials</h2><p class="muted">Everything is fragrance-free, vegan and made in small batches.</p></div>
+<div class="tools"><div class="filters" role="group" aria-label="Filter"><button class="f on" data-f="all">All</button><button class="f" data-f="cleanse">Cleanse</button><button class="f" data-f="treat">Treat</button><button class="f" data-f="moisturise">Moisturise</button><button class="f" data-f="protect">Protect</button></div>
+<label class="sort">Sort <select id="sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rate">Top rated</option></select></label></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+</section>
+
+<section class="sec bundle">
+<div><h2>The Three-Step Set</h2><p>Cloud Cleanser, Dew Drop Serum and The Daily Veil, together. Our complete morning-to-night ritual in one box.</p><p class="price"><s>₦69,000</s> <b>₦58,650</b> <em>save 15%</em></p><button class="btn light" data-set>Add the set to bag</button></div>
+<div class="trio" aria-hidden="true"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i></div>
+</section>
+
+<section class="sec ritual" id="ritual">
+<div class="head"><h2>A ritual that fits real life</h2><p class="muted">Five minutes, morning and night.</p></div>
+<ol class="steps">
+<li><h3>Cleanse</h3><p>Massage on damp skin for 60 seconds, rinse with lukewarm water.</p><small>Morning + night</small></li>
+<li><h3>Treat</h3><p>Two drops of serum, pressed in, not rubbed. Wait one minute.</p><small>Morning + night</small></li>
+<li><h3>Moisturise</h3><p>A pea-sized amount for the face, a little more for the neck.</p><small>Morning + night</small></li>
+<li><h3>Protect</h3><p>Two finger-lengths of SPF as the last step, every single morning.</p><small>Morning only</small></li>
+</ol>
+</section>
+
+<section class="sec" id="ingredients">
+<div class="head"><h2>What's inside, and why</h2><p class="muted">Short lists. Real percentages. Nothing hiding in the label.</p></div>
+<div class="ings">
+<details open><summary>Niacinamide 4%</summary><p>Evens tone, calms redness and helps control shine without stripping. Found in Dew Drop Serum.</p></details>
+<details><summary>Hyaluronic acid</summary><p>Holds water on the skin's surface so it looks plump all day, even in air conditioning.</p></details>
+<details><summary>Shea butter, ethically sourced</summary><p>Sourced from women's cooperatives in northern Nigeria. Rich, soft and deeply comforting.</p></details>
+<details><summary>Tranexamic acid 3%</summary><p>A gentle brightener for dark marks and uneven tone, suited to deeper skin tones.</p></details>
+<details><summary>Zinc oxide, micronised</summary><p>Mineral SPF filter, milled fine so it disappears on deep skin.</p></details>
+</div>
+</section>
+
+<section class="sec stats"><div><b>94%</b><span>say skin feels more balanced in 4 weeks*</span></div><div><b>2,300+</b><span>verified reviews</span></div><div><b>100%</b><span>recyclable or refillable packaging</span></div><div><b>12k</b><span>jars refilled and counting</span></div><small>*Illustrative figures for this concept store.</small></section>
+
+<section class="sec" id="reviews">
+<div class="head"><h2>Kind words</h2></div>
+<div class="reviews">
+<blockquote><p>First SPF that doesn't turn me grey. I wear it under my makeup every day.</p><cite>Amaka O., Lagos</cite></blockquote>
+<blockquote><p>The cleanser smells like nothing and feels like everything. My skin is finally calm.</p><cite>Tolu A., Abuja</cite></blockquote>
+<blockquote><p>Three weeks on the serum and my dark spots are visibly softer. Worth every naira.</p><cite>Zainab M., Kano</cite></blockquote>
+</div>
+</section>
+
+<section class="sec" id="journal">
+<div class="head"><h2>From the journal</h2><a class="link" href="#journal">Read all</a></div>
+<div class="posts">
+<article><div class="ph p1"></div><small>Skin 101</small><h3>How to layer skincare in humid weather</h3><p>Lighter textures first, and why less is usually more.</p></article>
+<article><div class="ph p2"></div><small>Sun care</small><h3>SPF on dark skin: yes, you still need it</h3><p>Myths we're done repeating.</p></article>
+<article><div class="ph p3"></div><small>Ritual</small><h3>A Sunday reset in four small steps</h3><p>Slow down, mask on, phone away.</p></article>
+</div>
+</section>
+
+<section class="sec" id="faq">
+<div class="head"><h2>Good to know</h2></div>
+<div class="ings">
+<details><summary>How long does delivery take?</summary><p>Lagos in 1 to 2 working days, the rest of Nigeria in 3 to 5. (Demo information.)</p></details>
+<details><summary>Is it suitable for sensitive skin?</summary><p>Everything is fragrance-free and patch-tested. We still recommend a patch test first.</p></details>
+<details><summary>Can I return a product?</summary><p>Yes. You have 30 days to return it, even if it's half used.</p></details>
+<details><summary>Do you ship outside Nigeria?</summary><p>Not yet, but Ghana and Kenya are next.</p></details>
+</div>
+</section>
+
+<section class="sec news"><div><h2>Skin notes, twice a month</h2><p class="muted">Tips, early access and ₦3,000 off your first order.</p></div>
+<form id="nf"><div class="field"><input id="em" type="email" placeholder="Your email" required aria-label="Email"><button class="btn dark">Join</button></div><p class="msg" aria-live="polite"></p></form></section>
+</main>
+
+<footer class="foot"><div><a class="logo" href="#top">aura<i>skin</i></a><p>Skincare for skin that lives in the sun.</p></div>
+<div><h4>Shop</h4><a href="#shop">All products</a><a href="#match">Find my match</a><a href="#ritual">Ritual</a></div>
+<div><h4>Help</h4><a href="#faq">Delivery</a><a href="#faq">Returns</a><a href="#faq">Contact</a></div>
+<div><h4>Studio</h4><a href="admin.html">Admin preview</a><a href="#journal">Journal</a></div>
+<small>© 2026 Aura Skin. A website design concept. No orders, payments or data are processed.</small></footer>
+
+<div class="veil" hidden></div>
+<aside class="drawer" aria-label="Shopping bag" aria-hidden="true"><div class="dh"><h2>Your bag</h2><button class="ico" id="bag-close">Close</button></div>
+<div class="free"><span id="free-t"></span><div class="meter"><i id="meter"></i></div></div>
+<div class="items"></div><div class="db"><div class="sub"><span>Subtotal</span><b id="sub">₦0</b></div><button class="btn dark wide" id="co">Checkout (demo)</button></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details" hidden></div>
+<div class="toast" role="status" aria-live="polite"></div>
+</body></html>
