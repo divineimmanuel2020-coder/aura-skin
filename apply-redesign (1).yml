@@ -1,0 +1,298 @@
+name: Apply Aura Skin redesign
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to commit the redesign to
+        default: main
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  redesign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+
+      - name: Write redesigned files
+        run: |
+          cat > index.html <<'AURA_EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="theme-color" content="#f2ecf0">
+          <meta name="description" content="AURA SKIN: skincare built around warm-climate skin. Cleansers, serums and sunscreens for every skin day.">
+          <title>Aura Skin | Skincare for skin that lives in the sun</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+          <link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+          </head>
+          <body>
+          <div class="announce">Free delivery in Lagos over ₦75,000. Samples with every order. <small>Demo store: nothing is real.</small></div>
+          <header class="bar">
+          <button class="ico menu" aria-label="Menu" aria-expanded="false">Menu</button>
+          <a class="logo" href="#top">aura<i>skin</i></a>
+          <nav class="nav" aria-label="Main"><a href="#shop">Shop</a><a href="#match">Find my match</a><a href="#ritual">Ritual</a><a href="#ingredients">Ingredients</a><a href="#journal">Journal</a><a href="#faq">Help</a></nav>
+          <div class="acts"><button class="ico" id="s-open">Search</button><button class="ico wish-link">Saved <b class="wc">0</b></button><button class="pill" id="bag-open">Bag <b class="bc">0</b></button></div>
+          </header>
+          <div class="search" hidden><input id="q" type="search" placeholder="Search cleanser, SPF, serum…" aria-label="Search products"><button id="s-close" class="ico">Close</button></div>
+
+          <main id="top">
+          <section class="hero">
+          <div class="hero-t">
+          <p class="kicker">New: First Light SPF 30 is back in stock</p>
+          <h1>Skin, <span>unhurried.</span></h1>
+          <p class="lede">Eight small-batch essentials for warm, bright, busy-day skin. Formulated for humidity, sun and every shade of brown.</p>
+          <div class="cta"><a class="btn dark" href="#shop">Shop the edit</a><a class="btn ghost" href="#match">Find my match</a></div>
+          <ul class="proof"><li><b>4.8</b> from 2,300+ reviews</li><li><b>0</b> fragrance, 0 drying alcohol</li><li><b>30 days</b> to love it or return it</li></ul>
+          </div>
+          <div class="hero-v"><div class="arch"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85" alt="Aura moisturiser jar on a soft background"></div>
+          <div class="sun" aria-hidden="true"></div>
+          <div class="sticker"><b>SPF 30</b><span>Sheer on deep skin tones. No white cast.</span></div></div>
+          </section>
+
+          <section class="marquee" aria-hidden="true"><div><span>Humidity-tested</span><span>Dermatologist reviewed</span><span>Fragrance-free</span><span>Refillable jars</span><span>Made for melanin</span><span>Humidity-tested</span><span>Dermatologist reviewed</span><span>Fragrance-free</span><span>Refillable jars</span><span>Made for melanin</span></div></section>
+
+          <section class="sec" id="match">
+          <div class="match">
+          <div><h2>Not sure where to start?<br>Tell us how your skin feels.</h2><p class="muted">Pick a concern and we'll point you to the products our customers reach for.</p></div>
+          <div class="quiz"><div class="chips" role="group" aria-label="Skin concern">
+          <button data-c="oily">Shiny by noon</button><button data-c="dry">Tight and dry</button><button data-c="dark">Dark marks</button><button data-c="sun">Daily sun</button><button data-c="calm">Easily irritated</button></div>
+          <div class="result" aria-live="polite"><p class="muted">Choose a concern above to see your picks.</p></div></div>
+          </div>
+          </section>
+
+          <section class="sec" id="shop">
+          <div class="head"><h2>The essentials</h2><p class="muted">Everything is fragrance-free, vegan and made in small batches.</p></div>
+          <div class="tools"><div class="filters" role="group" aria-label="Filter"><button class="f on" data-f="all">All</button><button class="f" data-f="cleanse">Cleanse</button><button class="f" data-f="treat">Treat</button><button class="f" data-f="moisturise">Moisturise</button><button class="f" data-f="protect">Protect</button></div>
+          <label class="sort">Sort <select id="sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rate">Top rated</option></select></label></div>
+          <div class="grid" id="grid" aria-live="polite"></div>
+          </section>
+
+          <section class="sec bundle">
+          <div><h2>The Three-Step Set</h2><p>Cloud Cleanser, Dew Drop Serum and The Daily Veil, together. Our complete morning-to-night ritual in one box.</p><p class="price"><s>₦69,000</s> <b>₦58,650</b> <em>save 15%</em></p><button class="btn light" data-set>Add the set to bag</button></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=80" alt="Cleanser, serum and moisturiser arranged together" loading="lazy" onerror="this.remove()"></div>
+          </section>
+
+          <section class="sec ritual" id="ritual">
+          <div class="head"><h2>A ritual that fits real life</h2><p class="muted">Five minutes, morning and night.</p></div>
+          <div class="band"><img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1600&q=80" alt="Skincare ritual products on a bathroom shelf" loading="lazy" onerror="this.remove()"></div>
+          <ol class="steps">
+          <li><h3>Cleanse</h3><p>Massage on damp skin for 60 seconds, rinse with lukewarm water.</p><small>Morning + night</small></li>
+          <li><h3>Treat</h3><p>Two drops of serum, pressed in, not rubbed. Wait one minute.</p><small>Morning + night</small></li>
+          <li><h3>Moisturise</h3><p>A pea-sized amount for the face, a little more for the neck.</p><small>Morning + night</small></li>
+          <li><h3>Protect</h3><p>Two finger-lengths of SPF as the last step, every single morning.</p><small>Morning only</small></li>
+          </ol>
+          </section>
+
+          <section class="sec" id="ingredients">
+          <div class="head"><h2>What's inside, and why</h2><p class="muted">Short lists. Real percentages. Nothing hiding in the label.</p></div>
+          <div class="ings">
+          <details open><summary>Niacinamide 4%</summary><p>Evens tone, calms redness and helps control shine without stripping. Found in Dew Drop Serum.</p></details>
+          <details><summary>Hyaluronic acid</summary><p>Holds water on the skin's surface so it looks plump all day, even in air conditioning.</p></details>
+          <details><summary>Shea butter, ethically sourced</summary><p>Sourced from women's cooperatives in northern Nigeria. Rich, soft and deeply comforting.</p></details>
+          <details><summary>Tranexamic acid 3%</summary><p>A gentle brightener for dark marks and uneven tone, suited to deeper skin tones.</p></details>
+          <details><summary>Zinc oxide, micronised</summary><p>Mineral SPF filter, milled fine so it disappears on deep skin.</p></details>
+          </div>
+          </section>
+
+          <section class="sec stats"><div><b>94%</b><span>say skin feels more balanced in 4 weeks*</span></div><div><b>2,300+</b><span>verified reviews</span></div><div><b>100%</b><span>recyclable or refillable packaging</span></div><div><b>12k</b><span>jars refilled and counting</span></div><small>*Illustrative figures for this concept store.</small></section>
+
+          <section class="sec" id="reviews">
+          <div class="head"><h2>Kind words</h2></div>
+          <div class="reviews">
+          <blockquote><p>First SPF that doesn't turn me grey. I wear it under my makeup every day.</p><cite>Amaka O., Lagos</cite></blockquote>
+          <blockquote><p>The cleanser smells like nothing and feels like everything. My skin is finally calm.</p><cite>Tolu A., Abuja</cite></blockquote>
+          <blockquote><p>Three weeks on the serum and my dark spots are visibly softer. Worth every naira.</p><cite>Zainab M., Kano</cite></blockquote>
+          </div>
+          </section>
+
+          <section class="sec" id="journal">
+          <div class="head"><h2>From the journal</h2><a class="link" href="#journal">Read all</a></div>
+          <div class="posts">
+          <article><div class="ph p1"><img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy" onerror="this.remove()"></div><small>Skin 101</small><h3>How to layer skincare in humid weather</h3><p>Lighter textures first, and why less is usually more.</p></article>
+          <article><div class="ph p2"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy" onerror="this.remove()"></div><small>Sun care</small><h3>SPF on dark skin: yes, you still need it</h3><p>Myths we're done repeating.</p></article>
+          <article><div class="ph p3"><img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=800&q=80" alt="" loading="lazy" onerror="this.remove()"></div><small>Ritual</small><h3>A Sunday reset in four small steps</h3><p>Slow down, mask on, phone away.</p></article>
+          </div>
+          </section>
+
+          <section class="sec" id="faq">
+          <div class="head"><h2>Good to know</h2></div>
+          <div class="ings">
+          <details><summary>How long does delivery take?</summary><p>Lagos in 1 to 2 working days, the rest of Nigeria in 3 to 5. (Demo information.)</p></details>
+          <details><summary>Is it suitable for sensitive skin?</summary><p>Everything is fragrance-free and patch-tested. We still recommend a patch test first.</p></details>
+          <details><summary>Can I return a product?</summary><p>Yes. You have 30 days to return it, even if it's half used.</p></details>
+          <details><summary>Do you ship outside Nigeria?</summary><p>Not yet, but Ghana and Kenya are next.</p></details>
+          </div>
+          </section>
+
+          <section class="sec news"><div><h2>Skin notes, twice a month</h2><p class="muted">Tips, early access and ₦3,000 off your first order.</p></div>
+          <form id="nf"><div class="field"><input id="em" type="email" placeholder="Your email" required aria-label="Email"><button class="btn dark">Join</button></div><p class="msg" aria-live="polite"></p></form></section>
+          </main>
+
+          <footer class="foot"><div><a class="logo" href="#top">aura<i>skin</i></a><p>Skincare for skin that lives in the sun.</p></div>
+          <div><h4>Shop</h4><a href="#shop">All products</a><a href="#match">Find my match</a><a href="#ritual">Ritual</a></div>
+          <div><h4>Help</h4><a href="#faq">Delivery</a><a href="#faq">Returns</a><a href="#faq">Contact</a></div>
+          <div><h4>Studio</h4><a href="admin.html">Admin preview</a><a href="#journal">Journal</a></div>
+          <small>© 2026 Aura Skin. A website design concept. No orders, payments or data are processed.</small></footer>
+
+          <div class="veil" hidden></div>
+          <aside class="drawer" aria-label="Shopping bag" aria-hidden="true"><div class="dh"><h2>Your bag</h2><button class="ico" id="bag-close">Close</button></div>
+          <div class="free"><span id="free-t"></span><div class="meter"><i id="meter"></i></div></div>
+          <div class="items"></div><div class="db"><div class="sub"><span>Subtotal</span><b id="sub">₦0</b></div><button class="btn dark wide" id="co">Checkout (demo)</button></div></aside>
+          <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product details" hidden></div>
+          <div class="toast" role="status" aria-live="polite"></div>
+          </body></html>
+          AURA_EOF
+
+          cat > styles.css <<'AURA_EOF'
+          :root{--mist:#f2ecf0;--card:#fbf8fa;--ink:#25152e;--muted:#6f6277;--line:#dccfd8;--hib:#b02a55;--butter:#f0d36a;--sage:#cfd9c4;--serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;--r:22px}
+          *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+          body{margin:0;background:var(--mist);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+          body.lock{overflow:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}img{max-width:100%;display:block}
+          :focus-visible{outline:3px solid var(--hib);outline-offset:3px}
+          h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.02em}
+          .muted{color:var(--muted)}.announce,.demo-note{background:var(--ink);color:#f2ecf0;text-align:center;font-size:13px;padding:9px 16px}.announce small{opacity:.6;margin-left:8px}
+          .bar,.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 5%;background:rgba(242,236,240,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+          .logo,.wordmark{font:600 28px var(--serif);letter-spacing:-.04em}.logo i,.wordmark span{font-style:italic;font-weight:300;color:var(--hib);margin-left:2px}
+          .nav{display:flex;gap:28px;font-size:15px}.nav a{position:relative;padding:4px 0}.nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--hib);transition:width .25s}.nav a:hover::after{width:100%}
+          .acts{display:flex;align-items:center;gap:6px}.ico{background:none;border:0;padding:8px 10px;cursor:pointer;font-size:15px}.menu{display:none}
+          .pill,.btn{border:0;cursor:pointer;border-radius:99px;padding:12px 24px;font-weight:600;transition:transform .2s,background .2s}.pill{background:var(--ink);color:#fff;padding:10px 18px}.pill:hover,.btn:hover{transform:translateY(-2px)}
+          .pill b,.wc{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--butter);color:var(--ink);font-size:12px;margin-left:4px}.wc{background:var(--hib);color:#fff}
+          .btn.dark{background:var(--ink);color:#fff}.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.light{background:var(--butter);color:var(--ink)}.wide{width:100%}
+          .search{position:sticky;top:64px;z-index:19;display:flex;gap:12px;padding:14px 5%;background:var(--card);border-bottom:1px solid var(--line)}.search[hidden]{display:none}.search input{flex:1;border:0;background:none;font-size:20px;outline:0}
+          .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:5%;align-items:center;padding:60px 5% 70px;max-width:1440px;margin:auto}
+          .kicker{display:inline-block;background:var(--sage);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;margin:0 0 24px}
+          h1{font-size:clamp(56px,9vw,132px);font-variation-settings:"opsz" 144;line-height:.92}h1 span{display:block;font-style:italic;font-weight:300;color:var(--hib)}
+          .lede{font-size:20px;max-width:30em;margin:28px 0}.cta{display:flex;gap:12px;flex-wrap:wrap}
+          .proof{list-style:none;display:flex;gap:28px;flex-wrap:wrap;padding:0;margin:40px 0 0;font-size:14px;color:var(--muted)}.proof b{color:var(--ink);font-family:var(--serif);font-size:22px;font-weight:500;margin-right:4px}
+          .hero-v{position:relative}.arch{border-radius:999px 999px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--sage)}.arch img{width:100%;height:100%;object-fit:cover}
+          .sun{position:absolute;top:-30px;right:-24px;width:150px;height:150px;border-radius:50%;background:var(--butter);z-index:-1}
+          .sticker{position:absolute;left:-30px;bottom:50px;background:var(--hib);color:#fff;padding:18px 22px;border-radius:var(--r);max-width:210px;transform:rotate(-4deg);box-shadow:0 20px 40px -20px rgba(37,21,46,.6)}.sticker b{font:500 28px var(--serif);display:block}.sticker span{font-size:13px;line-height:1.4;display:block}
+          .marquee{background:var(--ink);color:var(--butter);overflow:hidden;padding:16px 0;white-space:nowrap}.marquee div{display:inline-flex;gap:56px;animation:slide 32s linear infinite;font:italic 300 24px var(--serif)}.marquee span::after{content:"✦";margin-left:56px;font-size:14px}
+          @keyframes slide{to{transform:translateX(-50%)}}
+          .sec{padding:96px 5%;max-width:1440px;margin:auto}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}.head h2,.match h2,.news h2,.bundle h2{font-size:clamp(34px,4.6vw,64px)}.link{border-bottom:1.5px solid var(--ink);font-weight:600}
+          .match{display:grid;grid-template-columns:1fr 1fr;gap:6%;background:var(--sage);border-radius:36px;padding:56px}.match p{margin:18px 0 0}
+          .chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:10px 18px;cursor:pointer;transition:.2s}.chips button:hover,.chips button.on{background:var(--ink);color:#fff}
+          .result{margin-top:24px;display:grid;gap:10px}.pick{display:flex;align-items:center;gap:14px;background:var(--card);padding:10px 16px 10px 10px;border-radius:16px;cursor:pointer;border:0;text-align:left;width:100%}.pick .mini{width:52px;height:52px;border-radius:12px;display:grid;place-items:center}.pick strong{display:block;font-family:var(--serif);font-weight:500}.pick span{font-size:13px;color:var(--muted)}
+          .tools{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}.filters{display:flex;gap:8px;flex-wrap:wrap}.f{border:1.5px solid var(--line);background:none;border-radius:99px;padding:8px 18px;cursor:pointer;font-weight:500}.f.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+          .sort select{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px}
+          .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+          .card{display:flex;flex-direction:column}.vis{position:relative;aspect-ratio:4/5;border-radius:var(--r);display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:transform .35s}.card:hover .vis{transform:translateY(-4px)}
+          .vis svg{width:46%;filter:drop-shadow(0 22px 18px rgba(37,21,46,.22))}.tag{position:absolute;top:14px;left:14px;background:var(--card);border-radius:99px;font-size:12px;font-weight:600;padding:4px 12px}
+          .heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:18px;color:var(--hib)}
+          .quick{position:absolute;left:12px;right:12px;bottom:12px;border:0;background:var(--ink);color:#fff;border-radius:99px;padding:11px;font-weight:600;cursor:pointer;opacity:0;transform:translateY(8px);transition:.25s}.vis:hover .quick,.quick:focus-visible{opacity:1;transform:none}
+          @media(hover:none){.quick{opacity:1;transform:none}}
+          .info{padding:14px 4px 0;display:grid;gap:2px}.info h3{font-size:22px}.info p{margin:0;color:var(--muted);font-size:14px}.meta{display:flex;justify-content:space-between;margin-top:6px;font-weight:600}.meta i{font-style:normal;color:var(--hib)}
+          .bundle{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:5%;background:var(--hib);color:#fff;border-radius:36px;max-width:1340px;padding:64px 5%;margin-block:0}.bundle p{max-width:30em}.price b{font:500 32px var(--serif);margin:0 10px}.price em{background:var(--butter);color:var(--ink);font-style:normal;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}.price s{opacity:.6}
+          .trio{display:flex;align-items:end;justify-content:center;gap:10px;height:260px}.b{display:block;width:84px;border-radius:18px 18px 12px 12px;box-shadow:0 20px 30px -12px rgba(0,0,0,.45)}.b1{height:170px;background:var(--sage)}.b2{height:230px;background:var(--butter)}.b3{height:130px;background:var(--mist)}
+          .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0;margin:0}.steps li{counter-increment:s;background:var(--card);border-radius:var(--r);padding:28px;position:relative;min-height:260px;display:flex;flex-direction:column}.steps li::before{content:counter(s);font:italic 300 72px/1 var(--serif);color:var(--hib)}.steps h3{font-size:28px;margin:auto 0 10px}.steps p{margin:0 0 14px}.steps small{color:var(--muted)}
+          .ings{max-width:820px}details{border-top:1px solid var(--line);padding:20px 0}details:last-child{border-bottom:1px solid var(--line)}summary{font:400 24px var(--serif);cursor:pointer;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}details p{margin:12px 0 0;color:var(--muted);max-width:40em}
+          .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-block:1px solid var(--line);margin-block:0}.stats div{padding:12px 0}.stats b{display:block;font:400 clamp(44px,6vw,84px)/1 var(--serif);color:var(--hib)}.stats span{font-size:14px;color:var(--muted)}.stats small{grid-column:1/-1;color:var(--muted)}
+          .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}blockquote{margin:0;background:var(--card);border-radius:var(--r);padding:32px}blockquote p{font:300 24px/1.3 var(--serif);margin:0 0 20px}cite{font-style:normal;font-size:14px;color:var(--muted)}
+          .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.ph{aspect-ratio:3/2;border-radius:var(--r);margin-bottom:14px}.p1{background:linear-gradient(135deg,var(--sage),var(--butter))}.p2{background:linear-gradient(135deg,var(--hib),var(--butter))}.p3{background:linear-gradient(135deg,var(--ink),var(--hib))}.posts small{color:var(--hib);font-weight:600}.posts h3{font-size:26px;margin:4px 0 8px}.posts p{margin:0;color:var(--muted)}
+          .news{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.field{display:flex;background:var(--card);border-radius:99px;padding:6px;border:1.5px solid var(--line)}.field input{flex:1;border:0;background:none;padding:0 18px;outline:0;min-width:0}.msg{margin:10px 18px 0;color:var(--hib);font-weight:600;min-height:1.5em}
+          .foot{background:var(--ink);color:#e9dfe6;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:64px 5% 32px}.foot .logo{color:#fff}.foot h4{margin:0 0 12px;font-size:13px;color:var(--butter)}.foot div a:not(.logo){display:block;padding:3px 0;opacity:.8}.foot small{grid-column:1/-1;opacity:.6;border-top:1px solid #4a3a56;padding-top:20px}
+          .veil{position:fixed;inset:0;background:rgba(37,21,46,.5);z-index:30}.veil[hidden],.modal[hidden]{display:none}
+          .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--mist);z-index:40;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}.drawer.open{transform:none}.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px}.dh h2{font-size:30px}.free{padding:0 24px 16px;font-size:14px}.meter{height:6px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--hib);transition:width .4s}
+          .items{flex:1;overflow:auto;padding:0 24px}.row{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:center}.row .mini{width:72px;height:84px;border-radius:12px;display:grid;place-items:center}.row h3{font-size:18px}.row p{margin:0;font-size:14px;color:var(--muted)}.qty{display:inline-flex;align-items:center;gap:10px;margin-top:6px}.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:none;cursor:pointer}.rm{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:13px;color:var(--muted)}.empty{padding:40px 0;color:var(--muted);text-align:center}
+          .db{padding:20px 24px;border-top:1px solid var(--line)}.sub{display:flex;justify-content:space-between;margin-bottom:14px;font-size:18px}
+          .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}.mbox{background:var(--mist);border-radius:32px;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}.mbox .vis{border-radius:32px 0 0 32px;aspect-ratio:auto;min-height:420px;cursor:default}.mbox .vis svg{width:40%}.mtxt{padding:44px 36px}.mtxt h2{font-size:40px}.mtxt p{color:var(--muted)}.mtxt dl{margin:18px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px}.mtxt dt{font-weight:600}.mtxt dd{margin:0;color:var(--muted)}.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--card);cursor:pointer;font-size:20px}.sizes{display:flex;gap:8px;margin:14px 0}.sizes button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:6px 16px;cursor:pointer}.sizes .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+          .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;z-index:60;opacity:0;pointer-events:none;transition:.3s}.toast.show{opacity:1;transform:translate(-50%,0)}
+          @media(max-width:900px){.nav{display:none}.menu{display:block}.nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--mist);padding:20px 5%;border-bottom:1px solid var(--line)}.hero,.match,.bundle,.news,.mbox{grid-template-columns:1fr}.hero{padding-top:36px}.hero-v{max-width:420px;margin:auto}.steps,.stats{grid-template-columns:1fr 1fr}.reviews,.posts{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.match{padding:32px 22px}.sec{padding:64px 5%}.mbox .vis{border-radius:32px 32px 0 0;min-height:260px}.sticker{left:0}.sun{right:0}.acts .ico:not(.wish-link){display:none}}
+          @media(max-width:520px){.steps{grid-template-columns:1fr}.logo{font-size:24px}.wish-link{display:none}}
+          @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+          /* legacy classes used by admin.html */
+          .eyebrow{font-size:12px;font-weight:600;color:var(--hib);margin:0}.demo-note span{font-weight:700;color:var(--butter);margin-right:8px}
+
+          .vis img,.mini img,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mini{position:relative;overflow:hidden}.ph{position:relative;overflow:hidden}
+          .vis .tag,.vis .heart,.vis .quick{z-index:2}.band{border-radius:var(--r);overflow:hidden;aspect-ratio:21/8;margin-bottom:20px;background:var(--sage)}.band img{width:100%;height:100%;object-fit:cover}
+          .photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:var(--butter)}.photo img{width:100%;height:100%;object-fit:cover}
+          .card:hover .vis img{transform:scale(1.04)}.vis img{transition:transform .5s}
+          @media(max-width:900px){.band{aspect-ratio:16/10}}
+          AURA_EOF
+
+          cat > app.js <<'AURA_EOF'
+          const P=[
+          {id:1,n:"Cloud Cleanser",c:"cleanse",d:"Cushiony daily gel-cream wash",p:18500,r:4.9,t:"Bestseller",bg:"#cfd9c4",fill:"#fbf8fa",sz:["150ml","300ml"],k:"Oat, glycerin, amino acids",u:"Morning and night",for:["oily","calm","dry"],x:"Lifts sunscreen, sweat and city grime without leaving skin tight."},
+          {id:2,n:"Milk Melt Balm",c:"cleanse",d:"Melts makeup and SPF",p:21000,r:4.7,t:"",bg:"#f0d36a",fill:"#fbf8fa",sz:["100ml"],k:"Shea, squalane, vitamin E",u:"Evening, on dry skin",for:["dry","sun"],x:"A silky balm that turns to milk with water and rinses clean."},
+          {id:3,n:"Dew Drop Serum",c:"treat",d:"Hydration and calm in 2 drops",p:26500,r:4.8,t:"Daily favourite",bg:"#e5b8c9",fill:"#b02a55",sz:["30ml","50ml"],k:"4% niacinamide, hyaluronic acid",u:"Morning and night",for:["oily","calm","dry"],x:"A weightless serum that balances shine and plumps skin that feels dehydrated."},
+          {id:4,n:"Clear Tone Drops",c:"treat",d:"Fades dark marks, gently",p:28000,r:4.8,t:"New",bg:"#e8c9a8",fill:"#25152e",sz:["30ml"],k:"3% tranexamic acid, azelaic acid",u:"Evening",for:["dark","oily"],x:"Made for deeper skin tones prone to dark marks after breakouts or sun."},
+          {id:5,n:"Soft Reset Mask",c:"treat",d:"A slow Sunday in a jar",p:22000,r:4.6,t:"Weekend ritual",bg:"#cfd9c4",fill:"#6a7a5c",sz:["75ml"],k:"Kaolin, aloe, honey",u:"Once or twice weekly",for:["oily","dark"],x:"Ten minutes to clear pores and soften without over-drying."},
+          {id:6,n:"The Daily Veil",c:"moisturise",d:"Comfort, sealed in",p:24000,r:4.9,t:"",bg:"#f2ecf0",fill:"#b02a55",sz:["50ml","100ml"],k:"Shea butter, ceramides, squalane",u:"Morning and night",for:["dry","calm"],x:"A breathable cream that locks in water and calms a stressed barrier."},
+          {id:7,n:"Water Gel Lite",c:"moisturise",d:"Oil-free for humid days",p:19500,r:4.7,t:"",bg:"#cde3e6",fill:"#fbf8fa",sz:["50ml"],k:"Aloe, niacinamide, green tea",u:"Morning and night",for:["oily"],x:"A cooling gel that hydrates without a trace of grease."},
+          {id:8,n:"First Light SPF 30",c:"protect",d:"Sheer. No white cast.",p:29500,r:4.9,t:"Back in stock",bg:"#f0d36a",fill:"#25152e",sz:["50ml"],k:"Micronised zinc oxide, vitamin E",u:"Every morning, last step",for:["sun","dark","calm"],x:"A mineral sunscreen that vanishes on deep skin and wears well under makeup."}];
+          const IMG={1:"1556228720-195a672e8a03",2:"1596462502278-27bfdc403348",3:"1620916566398-39f1143ab7be",4:"1601049541289-9b1b7bbbfe19",5:"1570194065650-d99fb4bedf0a",6:"1612817288484-6f916006741a",7:"1571781926291-c477ebfd024b",8:"1556229010-6c3f2c9ca5f8"};
+          const img=(p,w)=>`<img src="https://images.unsplash.com/photo-${IMG[p.id]}?auto=format&fit=crop&w=${w}&q=80" alt="${p.n}" loading="lazy" onerror="this.remove()">`;
+          const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],M=n=>"₦"+n.toLocaleString("en-NG");
+          const bottle=(c,f)=>`<svg viewBox="0 0 60 110" aria-hidden="true"><rect x="22" y="2" width="16" height="16" rx="4" fill="${f}"/><rect x="10" y="16" width="40" height="92" rx="14" fill="${c==="#f2ecf0"?"#e4d6df":"#fff"}" opacity=".92"/><rect x="16" y="50" width="28" height="34" rx="5" fill="${f}" opacity=".9"/></svg>`;
+          const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+          let cart=get("aura-cart",[]),wish=get("aura-wish",[]),flt="all",q="",sort="feat";
+          const find=id=>P.find(p=>p.id===id);
+          function toast(m){const t=$(".toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2200)}
+          function save(){try{localStorage.setItem("aura-cart",JSON.stringify(cart));localStorage.setItem("aura-wish",JSON.stringify(wish))}catch(e){}drawCart();$$(".bc").forEach(e=>e.textContent=cart.reduce((n,x)=>n+x.q,0));$(".wc").textContent=wish.length}
+          function list(){let l=P.filter(p=>(flt==="all"||p.c===flt)&&[p.n,p.d,p.c,p.k].join(" ").toLowerCase().includes(q));
+          if(sort==="lo")l.sort((a,b)=>a.p-b.p);if(sort==="hi")l.sort((a,b)=>b.p-a.p);if(sort==="rate")l.sort((a,b)=>b.r-a.r);
+          $("#grid").innerHTML=l.length?l.map(p=>`<article class="card"><div class="vis" style="background:${p.bg}" data-v="${p.id}">${bottle(p.bg,p.fill)}${img(p,700)}${p.t?`<span class="tag">${p.t}</span>`:""}<button class="heart" data-w="${p.id}" aria-label="${wish.includes(p.id)?"Remove from":"Save to"} wishlist: ${p.n}">${wish.includes(p.id)?"♥":"♡"}</button><button class="quick" data-a="${p.id}">Add to bag</button></div><div class="info"><h3>${p.n}</h3><p>${p.d}</p><div class="meta"><span>${M(p.p)}</span><i>★ ${p.r}</i></div></div></article>`).join(""):'<p class="empty">Nothing matched. Try another search.</p>'}
+          function drawCart(){const b=$(".items"),s=cart.reduce((a,x)=>a+find(x.id).p*x.q,0),L=75000;
+          b.innerHTML=cart.length?cart.map(x=>{const p=find(x.id);return `<div class="row"><div class="mini" style="background:${p.bg}">${bottle(p.bg,p.fill).replace("<svg",'<svg width="28"')}${img(p,200)}</div><div><h3>${p.n}</h3><p>${M(p.p)}</p><div class="qty"><button data-q="${p.id}" data-d="-1" aria-label="Less">−</button>${x.q}<button data-q="${p.id}" data-d="1" aria-label="More">+</button></div></div><button class="rm" data-r="${p.id}">Remove</button></div>`}).join(""):'<p class="empty">Your bag is empty. Let\'s fix that.</p>';
+          $("#sub").textContent=M(s);$("#meter").style.width=Math.min(100,s/L*100)+"%";$("#free-t").textContent=s>=L?"You've unlocked free delivery.":`${M(L-s)} away from free delivery`}
+          function add(id,n=1){const i=cart.find(x=>x.id===id);i?i.q+=n:cart.push({id,q:n});save();toast(`${find(id).n} added`)}
+          function drawer(o){$(".drawer").classList.toggle("open",o);$(".drawer").setAttribute("aria-hidden",!o);$(".veil").hidden=!o;document.body.classList.toggle("lock",o)}
+          function modal(id){const p=find(id),m=$("#modal");m.innerHTML=`<div class="veil" style="position:absolute" data-x></div><div class="mbox" style="position:relative;z-index:1"><button class="x" data-x aria-label="Close">×</button><div class="vis" style="background:${p.bg}">${bottle(p.bg,p.fill)}${img(p,900)}</div><div class="mtxt"><h2>${p.n}</h2><p>${p.x}</p><div class="sizes">${p.sz.map((s,i)=>`<button class="${i?"":"on"}">${s}</button>`).join("")}</div><dl><dt>Key actives</dt><dd>${p.k}</dd><dt>How to use</dt><dd>${p.u}</dd><dt>Rating</dt><dd>★ ${p.r} from verified buyers</dd></dl><button class="btn dark wide" data-a="${p.id}" data-close>Add to bag · ${M(p.p)}</button></div></div>`;m.hidden=false;document.body.classList.add("lock");m.querySelector(".x").focus()}
+          function closeModal(){$("#modal").hidden=true;document.body.classList.remove("lock")}
+          document.addEventListener("click",e=>{const t=e.target,g=a=>t.closest(`[${a}]`);let x;
+          if(x=g("data-a")){add(+x.dataset.a);if(x.hasAttribute("data-close"))closeModal();else if(x.classList.contains("quick")){}return}
+          if(x=g("data-w")){const i=+x.dataset.w;wish=wish.includes(i)?wish.filter(w=>w!==i):[...wish,i];save();list();return}
+          if(x=g("data-v")){modal(+x.dataset.v);return}
+          if(g("data-x")){closeModal();return}
+          if(x=g("data-q")){const i=cart.find(c=>c.id===+x.dataset.q);i.q+=+x.dataset.d;if(i.q<1)cart=cart.filter(c=>c!==i);save();return}
+          if(x=g("data-r")){cart=cart.filter(c=>c.id!==+x.dataset.r);save();return}
+          if(x=g("data-f")){flt=x.dataset.f;$$(".f").forEach(b=>b.classList.toggle("on",b===x));list();return}
+          if(x=g("data-c")){$$(".chips button").forEach(b=>b.classList.toggle("on",b===x));const c=x.dataset.c,r=P.filter(p=>p.for.includes(c)).slice(0,3);$(".result").innerHTML=r.map(p=>`<button class="pick" data-v="${p.id}"><span class="mini" style="background:${p.bg}">${bottle(p.bg,p.fill).replace("<svg",'<svg width="22"')}${img(p,200)}</span><div><strong>${p.n}</strong><span>${p.d} · ${M(p.p)}</span></div></button>`).join("");return}
+          if(g("data-set")){[1,3,6].forEach(i=>add(i));drawer(true);return}
+          if(t.closest(".wish-link")){flt="all";q="";$("#q").value="";const w=wish.length;toast(w?`${w} saved item${w>1?"s":""}`:"Nothing saved yet. Tap a heart.");return}
+          if(t.closest(".nav a")){$(".nav").classList.remove("open");$(".menu").setAttribute("aria-expanded","false")}});
+          $("#bag-open").onclick=()=>drawer(true);$("#bag-close").onclick=()=>drawer(false);$(".veil").onclick=()=>drawer(false);
+          $("#co").onclick=()=>{if(!cart.length)return toast("Add something first");cart=[];save();drawer(false);toast("Demo order placed. Nothing was charged.")};
+          $("#s-open").onclick=()=>{$(".search").hidden=false;$("#q").focus()};$("#s-close").onclick=()=>{$(".search").hidden=true;q="";$("#q").value="";list()};
+          $("#q").oninput=e=>{q=e.target.value.toLowerCase();location.hash="#shop";list()};
+          $("#sort").onchange=e=>{sort=e.target.value;list()};
+          $(".menu").onclick=e=>{const o=$(".nav").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)};
+          $("#nf").onsubmit=e=>{e.preventDefault();$(".msg").textContent="Welcome to the list. (Demo: nothing was saved.)";e.target.reset()};
+          document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();drawer(false)}});
+          list();save();
+          AURA_EOF
+
+          cat > README.md <<'AURA_EOF'
+          # Aura Skin (design concept)
+
+          A front-end-only redesign of the Aura Skin storefront. No build step: open `index.html`, or run `npx serve .`.
+
+          Includes: sticky header with search, hero, skin-concern matcher, filterable/sortable shop, product modal, wishlist, bag drawer with free-delivery meter, bundle, ritual, ingredients, reviews, journal, FAQ, newsletter, and the `admin.html` studio preview.
+
+          Demo only. Products, prices and figures are illustrative; nothing is ordered, charged or stored beyond this browser's localStorage.
+          AURA_EOF
+
+      - name: Restyle admin.html to match the new design
+        run: |
+          sed -i 's/Playfair+Display:ital,wght@0,500;0,600;1,500;1,600/Fraunces:wght@400/;s/Playfair+Display:ital,wght@0,500;1,500/Fraunces:wght@400/;s/DM+Sans:wght@400;500;600;700/Figtree:wght@400;500;600/' admin.html
+          sed -i 's/background:#eeece3/background:#fbf8fa/;s/background:#fffdf7/background:#fbf8fa/;s/background:#e5e8dc/background:#cfd9c4/' admin.html
+
+      - name: Syntax check
+        run: node --check app.js
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "Redesign Aura Skin storefront"
+          git push
